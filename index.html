@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakshi Pacharne — Data Analytics & ESG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #090C0A;
+    --bg2:      #0F1310;
+    --bg3:      #141A16;
+    --accent:   #0FD49A;
+    --accent2:  #0AAB7C;
+    --text:     #DDE8E0;
+    --muted:    #6B7D72;
+    --border:   #1E2820;
+    --serif:    'DM Serif Display', Georgia, serif;
+    --mono:     'DM Mono', monospace;
+    --sans:     'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 60px;
+    background: rgba(9,12,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: .08em;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: .15em;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp .6s .1s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp .7s .2s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp .7s .3s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp .7s .4s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #060908;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+
+  .btn-primary:hover { background: #12eead; transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color .2s, color .2s, transform .15s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* Hero right: stat cards */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp .8s .5s forwards;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s, transform .25s;
+  }
+
+  .stat-card:hover { border-color: rgba(15,212,154,.25); transform: translateY(-3px); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity .25s;
+  }
+
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .08em;
+    line-height: 1.5;
+  }
+
+  /* Decorative grid lines */
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(15,212,154,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,212,154,.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* ── SECTIONS ────────────────────────────────────────── */
+  section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.5vw, 46px);
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 56px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────── */
+  #about {
+    border-top: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-left .section-title { margin-bottom: 24px; }
+
+  .about-text {
+    font-size: 16px;
+    color: #9AADA0;
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: .06em;
+    transition: border-color .2s, color .2s;
+  }
+
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SKILLS ──────────────────────────────────────────── */
+  #skills {
+    border-top: 1px solid var(--border);
+    padding-bottom: 80px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color .25s;
+  }
+
+  .skill-group:hover { border-color: rgba(15,212,154,.2); }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: var(--accent);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: #9AADA0;
+    letter-spacing: .04em;
+  }
+
+  /* ── EXPERIENCE ──────────────────────────────────────── */
+  #experience {
+    border-top: 1px solid var(--border);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .exp-item {
+    position: relative;
+    margin-bottom: 56px;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -36px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--border);
+  }
+
+  .exp-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: .08em;
+    padding: 3px 10px;
+    border: 1px solid rgba(15,212,154,.25);
+    border-radius: 100px;
+  }
+
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: #8A9D92;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 3px;
+  }
+
+  /* ── PROJECTS ────────────────────────────────────────── */
+  #projects {
+    border-top: 1px solid var(--border);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .25s, transform .25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover {
+    border-color: rgba(15,212,154,.3);
+    transform: translateY(-4px);
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(15,212,154,.04), transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: #7A8D80;
+    line-height: 1.8;
+    flex: 1;
+    margin-bottom: 24px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    background: var(--bg3);
+    border-radius: 3px;
+    color: var(--muted);
+    letter-spacing: .04em;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .project-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap .2s;
+  }
+
+  .project-link:hover { gap: 10px; }
+
+  .featured-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .12em;
+    color: #060908;
+    background: var(--accent);
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  /* ── AWARDS ──────────────────────────────────────────── */
+  #awards {
+    border-top: 1px solid var(--border);
+    padding-bottom: 80px;
+  }
+
+  .awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color .2s;
+  }
+
+  .award-item:hover { border-color: rgba(15,212,154,.2); }
+
+  .award-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .award-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .award-org {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .05em;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────── */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .contact-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 56px);
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .contact-title em { font-style: italic; color: var(--accent); }
+
+  .contact-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .06em;
+  }
+
+  .footer-back {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: .06em;
+    transition: color .2s;
+  }
+
+  .footer-back:hover { color: var(--accent); }
+
+  /* ── ANIMATIONS ──────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { gap: 20px; }
+    #hero { padding: 120px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 72px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-stats { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-name { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">SP_</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-grid" style="position:relative;z-index:1;">
+    <div>
+      <p class="hero-eyebrow">// Data Analytics & ESG Technology</p>
+      <h1 class="hero-name">Sakshi<br><em>Pacharne</em></h1>
+      <p class="hero-desc">Third-year BBA student turning data into decisions — with hands-on experience in ESG SaaS, business intelligence, and analytics across the UAE.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="mailto:sakshipacharne31@gmail.com" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years of internship experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Companies profiled for ESG research</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3rd</div>
+        <div class="stat-label">Place — RAK Sustainability Competition 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Tools & technologies in active use</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-left">
+      <p class="section-label">// 01 — about</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Data meets<br><em style="font-style:italic;color:var(--accent)">sustainability.</em></h2>
+    </div>
+    <div>
+      <p class="about-text">I'm a third-year BBA Data Analytics & AI student at Royal Roads University, UAE, with a focus on applying data analytics and business intelligence to real-world problems — particularly in ESG and sustainability.</p>
+      <p class="about-text">Currently working as an ESG Technology Intern at BARZ Group, where I support SaaS platform development across HSE, GHG, waste, and supply chain modules. Previously completed an 8-month data analytics internship at Vivid Quest AI.</p>
+      <p class="about-text">I build things that help businesses understand their data — from a live profit analysis tool for small businesses to ESG dashboards and documentation that bridge strategy and technology.</p>
+      <div class="about-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">ESG Reporting</span>
+        <span class="tag">Sharjah, UAE</span>
+        <span class="tag">Open to Opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">// 02 — skills</p>
+  <h2 class="section-title reveal">Tools of the trade.</h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Analytics & BI</div>
+      <div class="skill-pills">
+        <span class="pill">Python</span>
+        <span class="pill">SQL</span>
+        <span class="pill">pandas</span>
+        <span class="pill">Matplotlib</span>
+        <span class="pill">Seaborn</span>
+        <span class="pill">Excel</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Visualisation & Dashboards</div>
+      <div class="skill-pills">
+        <span class="pill">Tableau</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">Streamlit</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">ESG & Documentation</div>
+      <div class="skill-pills">
+        <span class="pill">BRD / SRS</span>
+        <span class="pill">HSE Modules</span>
+        <span class="pill">GHG Reporting</span>
+        <span class="pill">User Stories</span>
+        <span class="pill">Workflow Docs</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Dev & Platforms</div>
+      <div class="skill-pills">
+        <span class="pill">GitHub</span>
+        <span class="pill">HTML</span>
+        <span class="pill">CSS</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">Azure ML Studio</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Data Skills</div>
+      <div class="skill-pills">
+        <span class="pill">EDA</span>
+        <span class="pill">KPI Analysis</span>
+        <span class="pill">Regression</span>
+        <span class="pill">Forecasting</span>
+        <span class="pill">Data Cleaning</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Testing & QA</div>
+      <div class="skill-pills">
+        <span class="pill">Functional Testing</span>
+        <span class="pill">UI/UX Review</span>
+        <span class="pill">Data Flow Checks</span>
+        <span class="pill">Issue Reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">// 03 — experience</p>
+  <h2 class="section-title reveal">Where I've worked.</h2>
+  <div class="timeline">
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-role">ESG Technology Intern</span>
+        <span class="exp-date">Jan 2026 — Present</span>
+      </div>
+      <div class="exp-company">BARZ Group / BARZ Solutions · Sharjah, UAE</div>
+      <ul class="exp-bullets">
+        <li>Supporting ESG SaaS platform development across HSE, climate, GHG, waste, water balance, and supply chain modules.</li>
+        <li>Restructured the METRIQOm™ Data Request Checklist into a professional, client-ready ESG data collection format.</li>
+        <li>Built and maintained structured datasets profiling 120+ companies across UAE, Saudi Arabia, and Oman.</li>
+        <li>Producing BRDs, SRDs, user stories, and module requirement specs to support platform development.</li>
+        <li>Conducting product testing across ESG dashboards, forms, and module workflows.</li>
+      </ul>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-role">Data Analyst Intern</span>
+        <span class="exp-date">May – Dec 2025</span>
+      </div>
+      <div class="exp-company">Vivid Quest AI · UAE</div>
+      <ul class="exp-bullets">
+        <li>8-month rotation performing end-to-end data analysis using Python, SQL, and Excel.</li>
+        <li>Built dashboards in Tableau, Power BI, Matplotlib, and Seaborn for non-technical stakeholders.</li>
+        <li>Conducted EDA, regression analysis, and trend forecasting — translating outputs into business recommendations.</li>
+        <li>Assisted in developing and evaluating machine learning models for predictive analytics use cases.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">// 04 — projects</p>
+  <h2 class="section-title reveal">Things I've built.</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <span class="featured-badge">Live</span>
+      <div class="project-icon">📊</div>
+      <h3 class="project-title">GoExecuteX Insights</h3>
+      <p class="project-desc">A Streamlit analytics app that lets small businesses upload their sales data and instantly understand product-level profitability, margins, best-sellers, and hidden profit leaks — with actionable recommendations.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Streamlit</span>
+        <span class="stack-tag">pandas</span>
+        <span class="stack-tag">Matplotlib</span>
+        <span class="stack-tag">GitHub</span>
+      </div>
+      <div class="project-links">
+        <a href="https://goexecutex-business-profit-analyzer.streamlit.app/" target="_blank" class="project-link">Live Demo →</a>
+        <a href="https://goexecutexinsights.netlify.app/" target="_blank" class="project-link">Website →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🏥</div>
+      <h3 class="project-title">Hospital Performance Dashboard</h3>
+      <p class="project-desc">A multi-view Tableau dashboard analyzing hospital KPIs across patient care, operational efficiency, and financials — including bed utilization, cost vs revenue, departmental margins, and emergency wait times.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Tableau</span>
+        <span class="stack-tag">KPI Analysis</span>
+        <span class="stack-tag">Dashboard Design</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">💧</div>
+      <h3 class="project-title">AI & Big Data for Smart Water Management</h3>
+      <p class="project-desc">A sustainability concept proposing an AI-driven smart water system for the UAE — using sensors, cloud infrastructure, and predictive demand models to address water scarcity and reduce waste. Awarded 3rd Place at RAK EISC 2026.</p>
+      <div class="project-stack">
+        <span class="stack-tag">AI / Big Data</span>
+        <span class="stack-tag">ESG</span>
+        <span class="stack-tag">Climate Action</span>
+        <span class="stack-tag">UAE Water Policy</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <p class="section-label reveal">// 05 — recognition</p>
+  <h2 class="section-title reveal">Awards & certifications.</h2>
+  <div class="awards-list">
+    <div class="award-item reveal">
+      <div class="award-icon">🥉</div>
+      <div>
+        <div class="award-name">Third Place — RAK Educational Innovation & Sustainability Competition 2026</div>
+        <div class="award-org">Royal Roads University, Ras Al Khaimah · 2026</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">🏅</div>
+      <div>
+        <div class="award-name">Certificate of Contribution & Collaboration — RAK EISC 2026</div>
+        <div class="award-org">Ras Al Khaimah Department of Knowledge · 2026</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">📄</div>
+      <div>
+        <div class="award-name">Students' Research Paper Contest — "AI & ML Popularity Index"</div>
+        <div class="award-org">Nest Academy of Management Education, UAE · 2024</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">☁️</div>
+      <div>
+        <div class="award-name">Microsoft Azure ML Studio and Power BI Workshop</div>
+        <div class="award-org">Britts Imperial University College, UAE · 2024</div>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-icon">📈</div>
+      <div>
+        <div class="award-name">How to Create a Powerful Dashboard Using Excel — Webinar</div>
+        <div class="award-org">Britts Imperial University College, UAE · 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">// 06 — contact</p>
+  <h2 class="contact-title reveal">Let's work<br><em>together.</em></h2>
+  <p class="contact-sub reveal">Open to internships, junior data analyst roles, ESG data projects, and dashboard work across the UAE and remotely.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:sakshipacharne31@gmail.com" class="btn-primary">sakshipacharne31@gmail.com →</a>
+    <a href="https://goexecutexinsights.netlify.app/" target="_blank" class="btn-ghost">GoExecuteX Site</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 Sakshi Pacharne · Sharjah, UAE</span>
+  <a href="#hero" class="footer-back">Back to top ↑</a>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id], #hero');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
